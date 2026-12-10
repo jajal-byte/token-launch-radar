@@ -1,4 +1,4 @@
-/* Radar palette and the shared spacing/type foundation. */
+/* Token Launch Radar dark palette and compact type scale. */
 :root {
   color-scheme: dark;
   --bg: #0a0f14;
@@ -15,75 +15,80 @@
 body { margin: 0; background: var(--bg); color: var(--text); }
 main { max-width: 1600px; margin: auto; padding: 16px 24px; }
 
-/* Header, metric chips, and the expandable model explanation. */
+/* Snapshot heading, numeric chips, and expanded methodology. */
 .top { display: flex; justify-content: space-between; gap: 20px; align-items: start; }
 .eyebrow, .muted, small { color: var(--muted); }
 h1 { font-size: 27px; line-height: 1.1; margin: 1px 0 4px; }
 h2 { font-size: 19px; margin: 0 0 10px; }
-.chips { display: flex; gap: 7px; flex-wrap: wrap; margin: 11px 0; }
+.chips { display: flex; gap: 7px; flex-wrap: wrap; margin: 10px 0; }
 .chip, .method { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; }
-.chip { padding: 6px 10px; color: var(--muted); }
+.chip { padding: 5px 9px; color: var(--muted); }
 .chip b { color: var(--text); font-variant-numeric: tabular-nums; }
-.method { padding: 9px 12px; margin: 8px 0 10px; }
+.method { padding: 8px 11px; margin: 8px 0 9px; }
 .method summary { cursor: pointer; color: var(--mint); white-space: nowrap; }
-.method-copy { padding-top: 7px; color: var(--muted); }
+.method-copy { padding-top: 6px; color: var(--muted); }
 .method-copy p { margin: 5px 0; }
 .method-copy b { color: var(--text); }
-code { font: 12px ui-monospace, monospace; color: #c6d5e0; }
+code { font: 11px ui-monospace, monospace; color: #c6d5e0; }
 
-/* Search and selects share one compact baseline; checkbox is deliberately custom-sized. */
-.controls { display: flex; align-items: center; gap: 7px; flex-wrap: nowrap; margin: 10px 0; }
+/* One-line desktop filter row, with an intentionally small checkbox target. */
+.controls { display: flex; align-items: center; gap: 7px; flex-wrap: nowrap; margin: 9px 0; }
 .controls input[type="search"], .controls select {
-  height: 34px; background: var(--panel); color: var(--text); border: 1px solid var(--line);
-  padding: 0 9px; border-radius: 6px; min-width: 0;
+  height: 33px; min-width: 0; padding: 0 8px; border: 1px solid var(--line); border-radius: 6px;
+  background: var(--panel); color: var(--text);
 }
-.controls input[type="search"] { width: 220px; }
-.controls #category { width: 185px; }
-.controls #chain { width: 150px; }
-.controls #sort { width: 174px; }
+.controls input[type="search"] { width: 210px; }
+.controls #category { width: 175px; }
+.controls #chain { width: 145px; }
+.controls #sort { width: 165px; }
 .watch-control {
-  height: 34px; display: inline-flex; align-items: center; gap: 7px; padding: 0 10px;
+  height: 33px; display: inline-flex; align-items: center; gap: 7px; padding: 0 9px;
   border: 1px solid var(--line); border-radius: 6px; background: var(--panel); white-space: nowrap;
 }
 .watch-control input {
   appearance: none; width: 14px; height: 14px; margin: 0; flex: none; border: 1px solid #587083;
   border-radius: 3px; background: var(--bg);
 }
-.watch-control input:checked { background: var(--amber); border-color: var(--amber); box-shadow: inset 0 0 0 3px var(--panel); }
+.watch-control input:checked { border-color: var(--amber); background: var(--amber); box-shadow: inset 0 0 0 3px var(--panel); }
 .row-count { margin-left: auto; white-space: nowrap; }
 
-/* Fixed seven-column board: the percentages sum to 100 and avoid horizontal scrolling at 1440px. */
-.tablebox { border: 1px solid var(--line); border-radius: 8px; max-height: min(650px, calc(100vh - 350px)); overflow: auto; }
-table { table-layout: fixed; border-collapse: collapse; width: 100%; min-width: 0; }
-col.c-rank { width: 5%; }
-col.c-name { width: 27%; }
-col.c-implied { width: 21%; }
-col.c-tvl { width: 14%; }
-col.c-multiple { width: 11%; }
-col.c-growth { width: 12%; }
-col.c-age { width: 10%; }
+/* Eight fixed columns fill the desktop width; the table head stays visible while browsing rows. */
+.tablebox { max-height: min(650px, calc(100vh - 350px)); overflow: auto; border: 1px solid var(--line); border-radius: 8px; }
+table { width: 100%; min-width: 0; table-layout: fixed; border-collapse: collapse; }
+col.c-rank { width: 4%; }
+col.c-name { width: 22%; }
+col.c-implied { width: 17%; }
+col.c-odds { width: 10%; }
+col.c-expected { width: 14%; }
+col.c-tvl { width: 12%; }
+col.c-growth { width: 9%; }
+col.c-farm { width: 12%; }
 th, td {
-  height: 43px; padding: 4px 9px; border-bottom: 1px solid var(--line); white-space: nowrap;
-  overflow: hidden; text-overflow: ellipsis; text-align: left;
+  height: 43px; padding: 4px 8px; overflow: hidden; border-bottom: 1px solid var(--line);
+  text-align: left; text-overflow: ellipsis; white-space: nowrap;
 }
-th { height: 32px; position: sticky; top: 0; z-index: 1; color: var(--muted); font-size: 11px; background: #14212c; }
+th { position: sticky; z-index: 1; top: 0; height: 32px; background: #14212c; color: var(--muted); font-size: 10px; }
 th:nth-child(n+3), td.num { text-align: right; font-variant-numeric: tabular-nums; }
 tbody tr:nth-child(even) { background: #0d161e; }
 tbody tr:hover { background: #162632; cursor: pointer; }
-.num { font: 12px ui-monospace, "SF Mono", monospace; }
+.num { font: 11px ui-monospace, "SF Mono", monospace; }
 .rank { color: var(--muted); }
-.name { display: flex; align-items: center; gap: 7px; overflow: hidden; text-overflow: ellipsis; font-size: 13px; font-weight: 650; }
-.name + small { display: block; overflow: hidden; text-overflow: ellipsis; font-size: 10px; line-height: 1.15; }
-.watch { flex: none; padding: 1px 5px; border-radius: 9px; background: var(--amber); color: #201707; font-size: 9px; font-weight: 750; letter-spacing: .03em; }
-.implied { line-height: 1.08; }
-.range-caption { margin-top: 2px; color: var(--muted); font: 10px/1.1 system-ui, sans-serif; }
-.range { height: 3px; max-width: 100%; margin: 3px 0 0 auto; overflow: hidden; border-radius: 4px; background: #203443; }
+.name { display: flex; align-items: center; gap: 6px; overflow: hidden; font-size: 12px; font-weight: 650; text-overflow: ellipsis; }
+.name + small { display: block; overflow: hidden; font-size: 9px; line-height: 1.1; text-overflow: ellipsis; }
+.watch { flex: none; padding: 1px 5px; border-radius: 9px; background: var(--amber); color: #201707; font-size: 8px; font-weight: 750; }
+.implied { line-height: 1.05; }
+.range-caption { margin-top: 1px; color: var(--muted); font: 9px/1 system-ui, sans-serif; }
+.range, .odds-meter { height: 3px; overflow: hidden; border-radius: 4px; background: #203443; }
+.range { max-width: 100%; margin: 3px 0 0 auto; }
 .range i { display: block; height: 100%; background: var(--mint); }
-.neg { color: var(--red); }
+.odds-cell { color: var(--mint); }
+.odds-meter { width: 100%; margin-top: 4px; }
+.odds-meter i { display: block; height: 100%; background: var(--amber); }
+.neg { color: var(--red) !important; }
 .pos { color: var(--mint); }
 
-/* Tokened peers use a separate, compact two-column inventory below the board. */
-.live { margin-top: 16px; }
+/* Existing-token comparables remain visually distinct in a compact two-column list. */
+.live { margin-top: 15px; }
 .livegrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
 .liveitem {
   display: grid; grid-template-columns: minmax(100px, 1.2fr) minmax(80px, 1fr) auto; gap: 8px;
@@ -94,32 +99,42 @@ tbody tr:hover { background: #162632; cursor: pointer; }
 .live-name { font-weight: 600; }
 .live-metrics { display: flex; justify-content: flex-end; gap: 9px; white-space: nowrap; font: 11px ui-monospace, monospace; }
 .live-metrics span, footer { color: var(--muted); }
-footer { padding: 12px 0; }
+footer { padding: 11px 0; }
 
-/* The right-side detail drawer keeps the value headline visible above its decomposition and plan. */
+/* Detail drawer explains estimates, odds, economics assumptions, and the farm actions. */
 .detail {
-  position: fixed; z-index: 3; top: 0; right: 0; width: min(520px, 94vw); height: 100vh; overflow: auto;
-  padding: 22px; border-left: 1px solid var(--line); background: var(--panel); box-shadow: -20px 0 50px #0008;
+  position: fixed; z-index: 3; top: 0; right: 0; width: min(540px, 94vw); height: 100vh; overflow: auto;
+  padding: 21px; border-left: 1px solid var(--line); background: var(--panel); box-shadow: -20px 0 50px #0008;
 }
 .detail button { float: right; padding: 6px 10px; border: 1px solid var(--line); border-radius: 5px; background: transparent; color: var(--text); cursor: pointer; }
-.detail h2 { margin: 20px 0 0; font-size: 25px; }
-.hero-value { margin-top: 8px; color: var(--mint); font: 30px/1.2 ui-monospace, monospace; }
-.hero-range { color: var(--muted); font-size: 14px; }
-.detail section { padding: 12px 0; border-top: 1px solid var(--line); }
-.detail section h3 { margin: 0 0 8px; font-size: 14px; }
-.detail section p { display: flex; justify-content: space-between; gap: 12px; margin: 6px 0; }
+.detail h2 { margin: 18px 0 0; font-size: 24px; }
+.hero-value { margin-top: 7px; color: var(--mint); font: 29px/1.2 ui-monospace, monospace; }
+.hero-subtitle { color: var(--muted); font-size: 13px; }
+.detail section { padding: 11px 0; border-top: 1px solid var(--line); }
+.detail section h3 { margin: 0 0 7px; font-size: 14px; }
+.detail section p { display: flex; justify-content: space-between; gap: 12px; margin: 5px 0; }
 .detail section p span { color: var(--muted); }
 .detail section p b { text-align: right; }
-.detail ol { margin: 8px 0; padding-left: 22px; }
-.detail li { margin: 8px 0; }
+.odds-large { align-items: baseline; color: var(--amber); font: 22px ui-monospace, monospace; }
+.odds-large span { color: var(--muted); font: 11px system-ui, sans-serif; }
+.contributions { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
+.contributions .contribution { position: relative; display: flex; justify-content: space-between; overflow: hidden; padding: 5px 7px 8px; border-radius: 5px; background: #0c141b; font: 11px ui-monospace, monospace; }
+.contribution i { position: absolute; right: 0; bottom: 0; left: 0; height: 3px; background: var(--mint); }
+.contribution.negative i { background: var(--red); }
+.contribution span, .contribution b { position: relative; z-index: 1; }
+.contributions span, .assumption { color: var(--muted); }
+.detail .farm-headline { justify-content: flex-start; font: 21px ui-monospace, monospace; }
+.detail .assumption { display: block; font-size: 11px; line-height: 1.45; }
+.detail ol { margin: 7px 0; padding-left: 21px; }
+.detail li { margin: 7px 0; }
 .detail li::marker { color: var(--mint); }
 
-/* Narrow screens allow the control row and peer list to wrap without changing desktop sizing. */
-@media (max-width: 900px) {
+/* Small screens wrap controls and peer cards; desktop keeps the requested compact table. */
+@media (max-width: 980px) {
   main { padding: 12px; }
   .controls { flex-wrap: wrap; }
   .tablebox { overflow-x: auto; }
-  table { min-width: 850px; }
+  table { min-width: 980px; }
   .livegrid { grid-template-columns: 1fr; }
 }
 @media (max-width: 600px) {
